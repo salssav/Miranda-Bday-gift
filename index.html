@@ -1,4 +1,4 @@
-<title>HB Miranda tqm 🎂</title>
+<title>HB Miranda tqm</title>
 <style>
   :root{
     --bg:#160a2e; --ink:#ffe9fb; --dim:#c6a9e0;
@@ -65,14 +65,14 @@
 
 <div class="scene">
   <canvas id="scene" width="240" height="160"></canvas>
-  <div class="title"><h1>HB MIRANDA</h1><p>tqm 🎂 music farm</p></div>
-  <div class="hint" id="hint">👆 tap the crew to start · volume up 🔊</div>
+  <div class="title"><h1>HB MIRANDA</h1><p>tqm</p></div>
+  <div class="hint" id="hint">tap the crew to start · turn your volume up</div>
 </div>
 
 <div class="deck">
   <div class="status">
     <span class="cnt"><b id="cnt">0</b> of the crew in the mix</span>
-    <button class="minibtn" id="clear" type="button">✕ Clear</button>
+    <button class="minibtn" id="clear" type="button">Clear</button>
   </div>
   <div class="pads" id="pads" role="group" aria-label="Sound animals"></div>
 </div>
@@ -90,8 +90,8 @@
   var CHARS=[
     {id:'kick', n:'CLAUDI', spr:'aussie',  x:48,  row:2, glow:'#c98b5d'},
     {id:'bass', n:'KHIEF',  spr:'bigdog',  x:124, row:2, glow:'#a86b3d'},
-    {id:'lead', n:'FYNN',   spr:'skater',  x:120, row:1, glow:'#35b0a0'},
-    {id:'vocal',n:'MIRANDA',spr:'girl',    x:196, row:1, glow:'#ff7ad6'},
+    {id:'lead', n:'FYNN',   spr:'skater',  x:196, row:1, glow:'#35b0a0'},
+    {id:'vocal',n:'MIRANDA',spr:'girl',    x:120, row:1, glow:'#ff7ad6'},
     {id:'hat',  n:'FLOPPY', spr:'bunny',   x:46,  row:0, glow:'#ffd9e6'},
     {id:'snare',n:'PEPITA', spr:'smalldog',x:50,  row:1, glow:'#c98b5d'},
     {id:'perc', n:'WENDEL', spr:'cat',     x:120, row:0, glow:'#b57bff'},
@@ -200,41 +200,41 @@
 
   /* =================== PIXEL SPRITES =================== */
   var SPR={
-    // 🐰 Floppy the bunny
+    // Floppy the bunny
     bunny:{h:16,r:[[-4,0,2,7,'#fff4fb'],[-3,1,1,4,'#ff9ecb'],[1,1,2,4,'#fff4fb'],[2,4,3,2,'#fff4fb'],[2,2,1,2,'#ff9ecb'],
       [-4,6,8,6,'#fff4fb'],[-4,6,2,6,'#e9dbe8'],[-2,8,1,1,'#241033'],[1,8,1,1,'#241033'],[0,10,1,1,'#ff9ecb'],
       [-3,9,1,1,'#ff9ecb'],[3,9,1,1,'#ff9ecb'],[-5,11,10,5,'#fff4fb'],[-5,11,2,5,'#e9dbe8'],[5,12,1,2,'#fff4fb'],
       [-5,15,3,1,'#ffd9e6'],[2,15,3,1,'#ffd9e6']]},
-    // 🐕 Claudininho the Aussie shepherd (brown & white)
+    // Claudininho the Aussie shepherd (brown & white)
     aussie:{h:16,r:[[6,4,3,3,'#a86b3d'],[8,5,2,2,'#fff4fb'],[-4,5,11,6,'#a86b3d'],[-4,9,11,2,'#fff4fb'],
       [1,5,2,2,'#7a4a26'],[4,6,2,2,'#fff4fb'],[-8,3,6,6,'#a86b3d'],[-6,3,2,5,'#fff4fb'],[-8,2,2,2,'#7a4a26'],
       [-6,5,1,1,'#241033'],[-9,6,2,2,'#c98b5d'],[-9,6,1,1,'#241033'],
       [-3,11,2,5,'#a86b3d'],[0,11,2,5,'#fff4fb'],[3,11,2,5,'#a86b3d'],[5,11,2,5,'#fff4fb']]},
-    // 🐈 Wendel the black cat
+    // Wendel the black cat
     cat:{h:15,r:[[-4,0,2,3,'#2e2740'],[2,0,2,3,'#2e2740'],[-4,3,8,5,'#2e2740'],[-2,5,1,1,'#8fd14f'],[1,5,1,1,'#8fd14f'],
       [0,6,1,1,'#ff9ecb'],[-6,6,2,1,'#c9b8e6'],[4,6,2,1,'#c9b8e6'],[-4,7,9,6,'#2e2740'],[-4,7,2,6,'#1c1730'],
       [5,7,2,2,'#2e2740'],[6,5,1,3,'#2e2740'],[-3,13,2,2,'#2e2740'],[1,13,2,2,'#2e2740']]},
-    // 🛹 Fynn the skater
+    // Fynn the skater
     skater:{h:18,r:[[-3,0,6,2,'#e2483f'],[-6,2,4,1,'#c23b3b'],[-3,2,6,1,'#c23b3b'],
       [-3,3,6,3,'#ffcfa0'],[-2,4,1,1,'#241033'],[1,4,1,1,'#241033'],[-3,5,1,1,'#e0a878'],
       [-4,6,8,4,'#35b0a0'],[-4,6,8,1,'#4fd8c4'],[-5,6,1,3,'#ffcfa0'],[4,6,1,3,'#ffcfa0'],
       [-4,10,8,3,'#3a3350'],[-3,13,2,1,'#ffcfa0'],[1,13,2,1,'#ffcfa0'],[-4,14,3,1,'#fff4fb'],[1,14,3,1,'#fff4fb'],
       [-6,15,13,2,'#5a2f8a'],[-6,15,13,1,'#7a4fb0'],[-4,17,1,1,'#ffe14f'],[3,17,1,1,'#ffe14f']]},
-    // 👧 Miranda the birthday girl
+    // Miranda the birthday girl
     girl:{h:17,r:[[-4,1,8,3,'#7a4a26'],[-5,1,2,2,'#ff7ad6'],[3,1,2,2,'#ff7ad6'],[-1,1,2,1,'#ff9ecb'],
       [-4,3,1,7,'#7a4a26'],[3,3,1,7,'#7a4a26'],[-3,3,6,4,'#ffcfa0'],[-2,4,1,1,'#241033'],[1,4,1,1,'#241033'],
       [-3,5,1,1,'#ff9ecb'],[2,5,1,1,'#ff9ecb'],[-4,7,8,5,'#ff7ad6'],[-4,7,8,1,'#ff9ecb'],[-5,11,10,2,'#ff5fbf'],
       [-5,7,1,4,'#ffcfa0'],[4,7,1,4,'#ffcfa0'],[-2,13,1,3,'#ffcfa0'],[1,13,1,3,'#ffcfa0'],
       [-3,16,2,1,'#fff4fb'],[1,16,2,1,'#fff4fb']]},
-    // 🐩 Pepita the small brown dog
+    // Pepita the small brown dog
     smalldog:{h:12,r:[[4,4,2,2,'#a86b3d'],[5,3,1,2,'#a86b3d'],[-3,5,8,5,'#a86b3d'],[-3,8,8,1,'#7a4a26'],
       [-7,3,5,5,'#a86b3d'],[-8,3,2,4,'#7a4a26'],[-5,5,1,1,'#241033'],[-8,6,2,1,'#c98b5d'],[-8,6,1,1,'#241033'],
       [-2,10,2,2,'#a86b3d'],[2,10,2,2,'#a86b3d']]},
-    // 🐶 Khief the bigger brown & white dog
+    // Khief the bigger brown & white dog
     bigdog:{h:15,r:[[7,3,3,3,'#a86b3d'],[9,4,2,2,'#fff4fb'],[-4,4,12,7,'#a86b3d'],[-4,8,12,3,'#fff4fb'],[2,4,3,3,'#7a4a26'],
       [-9,3,6,6,'#a86b3d'],[-7,3,2,5,'#fff4fb'],[-9,2,2,2,'#7a4a26'],[-7,5,1,1,'#241033'],[-10,6,2,2,'#fff4fb'],[-10,6,1,1,'#241033'],
       [-3,11,2,4,'#fff4fb'],[0,11,2,4,'#a86b3d'],[3,11,2,4,'#fff4fb'],[5,11,2,4,'#a86b3d']]},
-    // 🍵 Vezo the matcha
+    // Vezo the matcha
     matcha:{h:14,r:[[2,0,2,2,'#5fae2f'],[4,0,1,1,'#8fd14f'],[-4,3,8,10,'#f0ead8'],[-4,3,8,1,'#e0d8c0'],[3,3,1,10,'#dcd4bc'],
       [-4,3,8,3,'#8fd14f'],[-4,3,8,1,'#b8e888'],[-2,8,1,1,'#241033'],[1,8,1,1,'#241033'],
       [-3,9,1,1,'#ff9ecb'],[2,9,1,1,'#ff9ecb'],[-1,10,2,1,'#a86b3d'],[-5,13,10,1,'#e0d8c0']]},
@@ -369,13 +369,12 @@
     try{var o=ctx.createOscillator(),g=ctx.createGain();o.type='sine';o.frequency.setValueAtTime(660,ctx.currentTime);
       g.gain.setValueAtTime(0.0001,ctx.currentTime);g.gain.linearRampToValueAtTime(.25,ctx.currentTime+.02);g.gain.exponentialRampToValueAtTime(0.0001,ctx.currentTime+.3);
       o.connect(g);g.connect(master);o.start();o.stop(ctx.currentTime+.32);}catch(e){}
-    if(hintEl)hintEl.style.display='none';
-    toast('🔊 No sound? Turn OFF your phone’s silent switch',6000);}
+    if(hintEl)hintEl.style.display='none';}
   // recover audio if the browser suspends it
   ['touchend','pointerdown'].forEach(function(ev){document.addEventListener(ev,function(){if(ctx&&ctx.state==='suspended')ctx.resume();},{passive:true});});
   function toggle(id){ensureAudio();active[id]=!active[id];var el=padEl[id];
     el.classList.toggle('on',active[id]);el.setAttribute('aria-pressed',active[id]?'true':'false');
-    if(id==='cake'&&active[id]){burst(70);toast('🎂 make a wish, Miranda!');}refresh();}
+    if(id==='cake'&&active[id]){burst(70);}refresh();}
   document.getElementById('clear').addEventListener('click',function(){
     CHARS.forEach(function(c){active[c.id]=false;padEl[c.id].classList.remove('on');padEl[c.id].setAttribute('aria-pressed','false');});refresh();});
 })();
