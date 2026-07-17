@@ -10,9 +10,9 @@
     display:flex;flex-direction:column;overflow:hidden;-webkit-tap-highlight-color:transparent;
     -webkit-text-size-adjust:100%;-webkit-user-select:none;user-select:none}
 
-  .scene{position:relative;flex:1;min-height:0;overflow:hidden;background:#3a1a5c}
+  .scene{position:relative;flex:1;min-height:0;overflow:hidden;background:linear-gradient(180deg,#2b0f54,#160a2e)}
   #scene{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated;
-    image-rendering:crisp-edges;object-fit:cover;display:block}
+    image-rendering:crisp-edges;object-fit:contain;display:block}
 
   .title{position:absolute;top:8px;left:0;right:0;z-index:3;text-align:center;pointer-events:none;padding:0 8px}
   .title h1{margin:0;font-weight:900;letter-spacing:.04em;line-height:.9;
@@ -21,9 +21,9 @@
   .title p{margin:5px 0 0;font-size:clamp(.62rem,3vw,.85rem);letter-spacing:.34em;color:var(--gold);
     text-transform:uppercase;text-shadow:1px 1px 0 #4a1740}
 
-  .hint{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);z-index:4;pointer-events:none;
-    background:rgba(20,10,31,.72);color:var(--ink);font-size:.72rem;letter-spacing:.04em;
-    padding:6px 13px;border:2px solid var(--gold);text-align:center;animation:blink 1.2s steps(2) infinite}
+  .hint{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);z-index:4;pointer-events:none;max-width:92%;
+    background:rgba(20,10,31,.8);color:var(--ink);font-size:.85rem;letter-spacing:.03em;
+    padding:9px 15px;border:2px solid var(--gold);text-align:center;animation:blink 1.2s steps(2) infinite}
   @keyframes blink{50%{opacity:.5}}
 
   .crt{position:fixed;inset:0;z-index:8;pointer-events:none;
@@ -33,21 +33,22 @@
   #confetti{position:fixed;inset:0;z-index:12;pointer-events:none}
 
   .deck{background:#fbf9ff;border-top:3px solid #e6dcf6;
-    box-shadow:0 -6px 20px rgba(0,0,0,.3);padding:8px 8px calc(8px + env(safe-area-inset-bottom));position:relative;z-index:6}
-  .status{display:flex;align-items:center;gap:8px;padding:2px 4px 8px;font-size:.72rem;letter-spacing:.06em}
+    box-shadow:0 -6px 20px rgba(0,0,0,.3);padding:10px 10px calc(12px + env(safe-area-inset-bottom));position:relative;z-index:6}
+  .status{display:flex;align-items:center;gap:8px;padding:2px 4px 9px;font-size:.82rem;letter-spacing:.04em}
   .status .cnt{flex:1;color:#7a5fae;text-transform:uppercase}
-  .status .cnt b{color:#d61f9c;font-size:.95rem}
+  .status .cnt b{color:#d61f9c;font-size:1.05rem}
   .minibtn{font:inherit;font-weight:700;cursor:pointer;color:#4a3570;text-transform:uppercase;letter-spacing:.06em;
     font-size:.7rem;padding:6px 10px;border:2px solid #d5c6f0;background:#efe8fa;box-shadow:2px 2px 0 #cdbceb}
   .minibtn:active{transform:translate(2px,2px);box-shadow:none}
 
-  .pads{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
-  .pad{position:relative;cursor:pointer;font:inherit;color:#4a3570;border:none;padding:7px 2px 6px;text-align:center;
-    background:#f1ecfa;box-shadow:inset 2px 2px 0 #ffffff,inset -2px -2px 0 #d6c8ee,0 3px 0 #e0d5f2;transition:transform .05s}
-  .pad .eimg{display:block;margin:0 auto;height:clamp(1.7rem,8vw,2.2rem);width:auto;max-width:98%;
+  .pads{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+  @media(min-width:560px){.pads{grid-template-columns:repeat(5,1fr)}}
+  .pad{position:relative;cursor:pointer;font:inherit;color:#4a3570;border:none;padding:12px 4px 9px;text-align:center;
+    background:#f1ecfa;box-shadow:inset 2px 2px 0 #ffffff,inset -2px -2px 0 #d6c8ee,0 4px 0 #e0d5f2;transition:transform .05s}
+  .pad .eimg{display:block;margin:0 auto;height:clamp(2.5rem,13vw,3.3rem);width:auto;max-width:98%;
     image-rendering:pixelated;image-rendering:crisp-edges}
   .pad:not(.on) .eimg{filter:grayscale(.3) brightness(.97)}
-  .pad .n{display:block;margin-top:3px;font-size:.54rem;line-height:1.05;letter-spacing:.02em;font-weight:700;color:#8a70b8;text-transform:uppercase}
+  .pad .n{display:block;margin-top:5px;font-size:clamp(.68rem,3.4vw,.82rem);line-height:1.1;letter-spacing:.02em;font-weight:800;color:#8a70b8;text-transform:uppercase}
   .pad:active{transform:translateY(2px)}
   .pad.on{background:var(--c);color:#160a2e;box-shadow:inset 2px 2px 0 rgba(255,255,255,.7),inset -2px -2px 0 rgba(0,0,0,.25),0 0 16px var(--c)}
   .pad.on .n{color:#160a2e}
@@ -65,7 +66,7 @@
 <div class="scene">
   <canvas id="scene" width="240" height="160"></canvas>
   <div class="title"><h1>HB MIRANDA</h1><p>tqm 🎂 music farm</p></div>
-  <div class="hint" id="hint">👆 tap the crew to start the music</div>
+  <div class="hint" id="hint">👆 tap the crew to start · volume up 🔊</div>
 </div>
 
 <div class="deck">
@@ -342,8 +343,15 @@
     if(music<CHARS.length-1)firstFull=true;}
 
   function ensureAudio(){if(started)return;if(!ctx)initAudio();if(ctx.state==='suspended')ctx.resume();
-    playing=true;started=true;nextNoteTime=ctx.currentTime+0.1;currentStep=0;lastLead=null;lastBass=null;timer=setInterval(scheduler,25);
-    if(hintEl)hintEl.style.display='none';}
+    playing=true;started=true;nextNoteTime=ctx.currentTime+0.12;currentStep=0;lastLead=null;lastBass=null;timer=setInterval(scheduler,25);
+    // quick confirmation blip so you instantly know sound is working
+    try{var o=ctx.createOscillator(),g=ctx.createGain();o.type='sine';o.frequency.setValueAtTime(660,ctx.currentTime);
+      g.gain.setValueAtTime(0.0001,ctx.currentTime);g.gain.linearRampToValueAtTime(.25,ctx.currentTime+.01);g.gain.exponentialRampToValueAtTime(0.0001,ctx.currentTime+.25);
+      o.connect(g);g.connect(ctx.destination);o.start();o.stop(ctx.currentTime+.28);}catch(e){}
+    if(hintEl)hintEl.style.display='none';
+    toast('🔊 No sound? Turn OFF your phone’s silent switch',6000);}
+  // recover audio if the browser suspends it
+  ['touchend','pointerdown'].forEach(function(ev){document.addEventListener(ev,function(){if(ctx&&ctx.state==='suspended')ctx.resume();},{passive:true});});
   function toggle(id){ensureAudio();active[id]=!active[id];var el=padEl[id];
     el.classList.toggle('on',active[id]);el.setAttribute('aria-pressed',active[id]?'true':'false');
     if(id==='cake'&&active[id]){burst(70);toast('🎂 make a wish, Miranda!');}refresh();}
